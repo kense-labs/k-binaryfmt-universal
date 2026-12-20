@@ -1,6 +1,6 @@
 package {
     name = "binaryfmt_universal"
-    version = "0.1.0"
+    version = "0.1.1"
     license = "MIT"
     edition = "2026"
     description = "K1178 K 多架构文件切片 (系统互操作 / 程序与对象文件)"

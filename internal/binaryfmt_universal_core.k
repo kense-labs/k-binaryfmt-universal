@@ -1,4 +1,4 @@
-namespace core;
+namespace binaryfmt_universal_core;
 
 import std;
 

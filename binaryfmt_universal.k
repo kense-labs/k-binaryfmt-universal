@@ -1,7 +1,7 @@
 namespace binaryfmt_universal;
 
 import std;
-import .internal.core;
+import .internal.binaryfmt_universal_core;
 
 struct ArchSlice {
     ok:     bool = false,
@@ -22,17 +22,17 @@ fn select_arch(b: const u8[:], want_cpu: i64) -> ArchSlice {
     if b.len < 8 || b[0] != 202 || b[1] != 254 || b[2] != 186 || b[3] != 190 {
         return ArchSlice { ok: false, rc: 1, .. };
     }
-    let n = core::u32_be(b, 4);
-    if n <= 0 || !core::fits(b.len, 8, n * 12) {
+    let n = binaryfmt_universal_core::u32_be(b, 4);
+    if n <= 0 || !binaryfmt_universal_core::fits(b.len, 8, n * 12) {
         return ArchSlice { ok: false, rc: 1, .. };
     }
     for i in 0..n {
         let pos = 8 + i * 12;
-        let cpu = core::u32_be(b, pos);
-        let off = core::u32_be(b, pos + 4);
-        let sz = core::u32_be(b, pos + 8);
+        let cpu = binaryfmt_universal_core::u32_be(b, pos);
+        let off = binaryfmt_universal_core::u32_be(b, pos + 4);
+        let sz = binaryfmt_universal_core::u32_be(b, pos + 8);
         if cpu == want_cpu {
-            if !core::fits(b.len, off, sz) {
+            if !binaryfmt_universal_core::fits(b.len, off, sz) {
                 return ArchSlice { ok: false, rc: 2, .. };
             }
             return ArchSlice { ok: true, rc: 0, offset: off, size: sz };

@@ -2,7 +2,7 @@
   "scope": "多架构通用二进制（Fat/Universal Mach-O）切片选择器，校验 0xCAFEBABE 大端魔数并定位目标 CPU 架构且验证切片不越界。",
   "domain": "魔数、目标 CPU 架构码与切片范围截断共 24 组架构选择验证。",
   "mutant": [
-    "            if !core::fits(b.len, off, sz) {",
+    "            if !binaryfmt_universal_core::fits(b.len, off, sz) {",
     "            if off < 0 {"
   ]
 }
