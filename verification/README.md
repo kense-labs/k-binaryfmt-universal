@@ -1,10 +1,10 @@
 # 有限域契约验证
 
-- 实现提交 `8db7eed51936365be7e7c43e1ba5e162d65cb11c`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `2ac181bc67b357a367d601eae2eff34e668d5a0e`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为多架构通用二进制（Fat/Universal Mach-O）切片选择器，校验 0xCAFEBABE 大端魔数并定位目标 CPU 架构且验证切片不越界。
 - [独立判据及枚举](model.k) 生成 12 个观察值，期望为真的有 1 个，为假的有 11 个。
 - 输入边界为魔数、目标 CPU 架构码与切片范围截断共 24 组架构选择验证。
-- 契约文件 SHA-256 为 `621123ba6788103a53b6ee5499b2950b8c4e09e0bce4cda51638a609511f0da7`。
+- 契约文件 SHA-256 为 `6465ac1af91f9fb1e529021324fd5bfd19fd198c91839671c45823fb408e1e83`。
 
 ## 结果
 
@@ -21,7 +21,7 @@ TLC 穷举前 N−1 和全部 N 个观察值。每个编号由 K 测试程序的
 
 ## 反例
 
-在临时副本把 `            if !core::fits(b.len, off, sz) {` 改为 `            if off < 0 {` 后，第 7 号观察值出现反例。预期 0，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
+在临时副本把 `            if !binaryfmt_universal_core::fits(b.len, off, sz) {` 改为 `            if off < 0 {` 后，第 7 号观察值出现反例。预期 0，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
 
 ## 复核
 

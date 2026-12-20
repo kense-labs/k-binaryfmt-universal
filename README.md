@@ -1,6 +1,6 @@
 # k-binaryfmt-universal
 
-K1178 · 多架构文件切片 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1178 · 多架构文件切片 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 多架构通用二进制（Fat/Universal Mach-O）切片选择器，校验 0xCAFEBABE 大端魔数并定位目标 CPU 架构且验证切片不越界。
 
@@ -11,7 +11,7 @@ K1178 · 多架构文件切片 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) ·
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import binaryfmt_universal;`：
 
 ```sh
-k add kense-labs/k-binaryfmt-universal --version "^0.1.0"
+k add kense-labs/k-binaryfmt-universal --version "^0.1.1"
 k lock
 k audit
 ```
