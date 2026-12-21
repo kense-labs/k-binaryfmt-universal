@@ -10,7 +10,7 @@ struct ArchSlice {
     size:   i64  = 0,
 }
 
-fn universal_diagnostic(rc: i64) -> const u8[:] {
+inline fn universal_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid universal binary 0xCAFEBABE header"; }
     if rc == 2 { return "selected architecture slice exceeds file length"; }
@@ -18,7 +18,7 @@ fn universal_diagnostic(rc: i64) -> const u8[:] {
 }
 
 // Fat header: [0xCA,0xFE,0xBA,0xBE, nfat_arch(4 BE)], entry(12B): [cputype(4 BE), offset(4 BE), size(4 BE)]
-fn select_arch(b: const u8[:], want_cpu: i64) -> ArchSlice {
+inline fn select_arch(b: const u8[:], want_cpu: i64) -> ArchSlice {
     if b.len < 8 || b[0] != 202 || b[1] != 254 || b[2] != 186 || b[3] != 190 {
         return ArchSlice { ok: false, rc: 1, .. };
     }
